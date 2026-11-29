@@ -74,7 +74,7 @@
             </p>
             <div class="d-flex gap-2 flex-wrap mb-4">
               <a class="btn btn-pr btn-lg" href="catalogo.html">Ver catálogo</a>
-              <a class="btn btn-out btn-lg" href="login.html"
+              <a class="btn btn-out btn-lg" href="login.html" id="btnSoyAdmin"
                 >Soy administrador</a
               >
             </div>
@@ -82,17 +82,17 @@
             <div class="row g-2 text-center">
               <div class="col-4">
                 <div class="card mini">
-                  <div class="card-body"><b>18</b>productos</div>
+                  <div class="card-body"><b id="numProductos">0</b>productos</div>
                 </div>
               </div>
               <div class="col-4">
                 <div class="card mini">
-                  <div class="card-body"><b>5</b>categorías</div>
+                  <div class="card-body"><b id="numCategorias">0</b>categorías</div>
                 </div>
               </div>
               <div class="col-4">
                 <div class="card mini">
-                  <div class="card-body"><b>5</b>ofertas</div>
+                  <div class="card-body"><b id="numOfertas">0</b>ofertas</div>
                 </div>
               </div>
             </div>
@@ -122,146 +122,9 @@
           class="carousel slide ofertas"
           data-bs-ride="carousel"
         >
-          <div class="carousel-indicators">
-            <button
-              type="button"
-              data-bs-target="#carOfertas"
-              data-bs-slide-to="0"
-              class="active"
-              aria-current="true"
-              aria-label="Oferta 1: Bata de laboratorio blanca"
-            ></button>
-            <button
-              type="button"
-              data-bs-target="#carOfertas"
-              data-bs-slide-to="1"
-              aria-label="Oferta 2: Calculadora científica"
-            ></button>
-            <button
-              type="button"
-              data-bs-target="#carOfertas"
-              data-bs-slide-to="2"
-              aria-label="Oferta 3: Sudadera guinda con capucha"
-            ></button>
-            <button
-              type="button"
-              data-bs-target="#carOfertas"
-              data-bs-slide-to="3"
-              aria-label="Oferta 4: Kit Arduino Uno con cables"
-            ></button>
-            <button
-              type="button"
-              data-bs-target="#carOfertas"
-              data-bs-slide-to="4"
-              aria-label="Oferta 5: Mochila institucional"
-            ></button>
-          </div>
-          <div class="carousel-inner">
-            <div class="carousel-item active">
-              <img
-                src="img/ofertas/oferta-1.png"
-                class="d-block w-100"
-                alt="Bata de laboratorio blanca"
-              />
-              <div class="carousel-caption">
-                <span class="badge rounded-pill etiqueta-oferta"
-                  >Oferta -20%</span
-                >
-                <h3>Bata de laboratorio blanca</h3>
-                <p class="d-none d-sm-block mb-2">
-                  Bata blanca de algodón con botones, obligatoria en los
-                  laboratorios.
-                </p>
-                <p class="mb-0">
-                  <s class="precio-anterior">$230.00</s>
-                  <span class="precio-oferta">$184.00</span>
-                </p>
-              </div>
-            </div>
-            <div class="carousel-item">
-              <img
-                src="img/ofertas/oferta-2.jpeg"
-                class="d-block w-100"
-                alt="Calculadora científica"
-              />
-              <div class="carousel-caption">
-                <span class="badge rounded-pill etiqueta-oferta"
-                  >Oferta -15%</span
-                >
-                <h3>Calculadora científica</h3>
-                <p class="d-none d-sm-block mb-2">
-                  Calculadora científica con más de 200 funciones, permitida en
-                  exámenes.
-                </p>
-                <p class="mb-0">
-                  <s class="precio-anterior">$320.00</s>
-                  <span class="precio-oferta">$272.00</span>
-                </p>
-              </div>
-            </div>
-            <div class="carousel-item">
-              <img
-                src="img/ofertas/oferta-3.jpeg"
-                class="d-block w-100"
-                alt="Sudadera guinda con capucha"
-              />
-              <div class="carousel-caption">
-                <span class="badge rounded-pill etiqueta-oferta"
-                  >Oferta -10%</span
-                >
-                <h3>Sudadera guinda con capucha</h3>
-                <p class="d-none d-sm-block mb-2">
-                  Sudadera guinda con capucha y bolsa frontal, ideal para los
-                  días fríos en el campus.
-                </p>
-                <p class="mb-0">
-                  <s class="precio-anterior">$420.00</s>
-                  <span class="precio-oferta">$378.00</span>
-                </p>
-              </div>
-            </div>
-            <div class="carousel-item">
-              <img
-                src="img/ofertas/oferta-4.jpeg"
-                class="d-block w-100"
-                alt="Kit Arduino Uno con cables"
-              />
-              <div class="carousel-caption">
-                <span class="badge rounded-pill etiqueta-oferta"
-                  >Oferta -10%</span
-                >
-                <h3>Kit Arduino Uno con cables</h3>
-                <p class="d-none d-sm-block mb-2">
-                  Kit con placa Arduino Uno, protoboard, cables y componentes
-                  básicos.
-                </p>
-                <p class="mb-0">
-                  <s class="precio-anterior">$520.00</s>
-                  <span class="precio-oferta">$468.00</span>
-                </p>
-              </div>
-            </div>
-            <div class="carousel-item">
-              <img
-                src="img/ofertas/oferta-5.jpeg"
-                class="d-block w-100"
-                alt="Mochila institucional"
-              />
-              <div class="carousel-caption">
-                <span class="badge rounded-pill etiqueta-oferta"
-                  >Oferta -10%</span
-                >
-                <h3>Mochila institucional</h3>
-                <p class="d-none d-sm-block mb-2">
-                  Mochila resistente con compartimento acolchonado para laptop.
-                </p>
-                <p class="mb-0">
-                  <s class="precio-anterior">$480.00</s>
-                  <span class="precio-oferta">$432.00</span>
-                </p>
-              </div>
-            </div>
-          </div>
+          <!-- Indicadores y ofertas: los llena js/inicio.js con datos de la base -->
+          <div class="carousel-indicators" id="indicadoresOfertas"></div>
+          <div class="carousel-inner" id="listaOfertas"></div>
           <button
             class="carousel-control-prev"
             type="button"
@@ -640,5 +503,8 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/formato.js"></script>
+    <script src="js/menu-publico.js"></script>
+    <script src="js/inicio.js"></script>
   </body>
 </html>

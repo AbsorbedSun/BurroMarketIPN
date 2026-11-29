@@ -55,7 +55,7 @@
                 src="img/iconos/triangle-exclamation.svg"
                 alt="" /></span
             >Existencias bajas
-            <span class="badge rounded-pill text-bg-danger ms-auto">4</span></a
+            <span class="badge rounded-pill text-bg-danger ms-auto" id="insigniaBajas"></span></a
           >
           <div class="side-lab d-none d-lg-block">Cuenta</div>
           <a class="nav-link" href="catalogo.html"
@@ -63,7 +63,7 @@
               ><img class="icono" src="img/iconos/store.svg" alt="" /></span
             >Ver tienda</a
           >
-          <a class="nav-link" href="index.html"
+          <a class="nav-link" href="php/logout.php"
             ><span class="caja"
               ><img
                 class="icono"
@@ -95,7 +95,7 @@
           <div class="d-flex align-items-center gap-3">
             <span class="small"
               ><img class="icono" src="img/iconos/circle-user.svg" alt="" />
-              Administrador</span
+              <span id="usuarioActual">Administrador</span></span
             >
           </div>
         </header>
@@ -105,7 +105,7 @@
               <div class="card-body">
                 <span class="ic"
                   ><img class="icono" src="img/iconos/box.svg" alt="" /></span
-                ><b id="totalProductos">18</b>Productos
+                ><b id="totalProductos">0</b>Productos
               </div>
             </div>
           </div>
@@ -117,7 +117,7 @@
                     class="icono"
                     src="img/iconos/layer-group.svg"
                     alt="" /></span
-                ><b id="totalUnidades">287</b>Unidades
+                ><b id="totalUnidades">0</b>Unidades
               </div>
             </div>
           </div>
@@ -126,7 +126,7 @@
               <div class="card-body">
                 <span class="ic"
                   ><img class="icono" src="img/iconos/coins.svg" alt="" /></span
-                ><b id="totalValor">$46,700.00</b>Valor
+                ><b id="totalValor">$0.00</b>Valor
               </div>
             </div>
           </div>
@@ -174,7 +174,7 @@
               <div class="table-responsive">
                 <table class="table tabla tabla-inventario">
                   <caption>
-                    Inventario de BurroMarket IPN: 18 productos
+                    Cargando inventario…
                   </caption>
                   <thead>
                     <tr>
@@ -188,557 +188,8 @@
                       <th scope="col" class="text-center">Acciones</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">ACC001</th>
-                      <td>Termo guinda con logo</td>
-                      <td>Accesorios y souvenirs</td>
-                      <td>$190.00</td>
-                      <td>11</td>
-                      <td>$2,090.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">ACC002</th>
-                      <td>Mochila institucional</td>
-                      <td>Accesorios y souvenirs</td>
-                      <td>$480.00</td>
-                      <td>7</td>
-                      <td>$3,360.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">ACC003</th>
-                      <td>Llavero escudo IPN</td>
-                      <td>Accesorios y souvenirs</td>
-                      <td>$35.00</td>
-                      <td>50</td>
-                      <td>$1,750.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">ELE001</th>
-                      <td>Calculadora científica</td>
-                      <td>Electrónica y cómputo</td>
-                      <td>$320.00</td>
-                      <td>5</td>
-                      <td>$1,600.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-naranja">Bajo</span>
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">ELE002</th>
-                      <td>Memoria USB tipo C</td>
-                      <td>Electrónica y cómputo</td>
-                      <td>$150.00</td>
-                      <td>30</td>
-                      <td>$4,500.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">ELE003</th>
-                      <td>Kit Arduino Uno con cables</td>
-                      <td>Electrónica y cómputo</td>
-                      <td>$520.00</td>
-                      <td>6</td>
-                      <td>$3,120.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">LAB001</th>
-                      <td>Bata de laboratorio blanca</td>
-                      <td>Laboratorio y taller</td>
-                      <td>$230.00</td>
-                      <td>2</td>
-                      <td>$460.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-naranja">Bajo</span>
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">LAB002</th>
-                      <td>Lentes de seguridad</td>
-                      <td>Laboratorio y taller</td>
-                      <td>$95.00</td>
-                      <td>22</td>
-                      <td>$2,090.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">LAB003</th>
-                      <td>Multímetro digital</td>
-                      <td>Laboratorio y taller</td>
-                      <td>$350.00</td>
-                      <td>9</td>
-                      <td>$3,150.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">LAB004</th>
-                      <td>Kit de herramientas para electrónica</td>
-                      <td>Laboratorio y taller</td>
-                      <td>$260.00</td>
-                      <td>15</td>
-                      <td>$3,900.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">PAP001</th>
-                      <td>Cuaderno profesional cuadro grande</td>
-                      <td>Papelería y dibujo</td>
-                      <td>$55.00</td>
-                      <td>40</td>
-                      <td>$2,200.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">PAP002</th>
-                      <td>Juego de escuadras y regla</td>
-                      <td>Papelería y dibujo</td>
-                      <td>$60.00</td>
-                      <td>25</td>
-                      <td>$1,500.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">PAP003</th>
-                      <td>Set de plumas y marcatextos</td>
-                      <td>Papelería y dibujo</td>
-                      <td>$70.00</td>
-                      <td>3</td>
-                      <td>$210.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-naranja">Bajo</span>
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">PAP004</th>
-                      <td>Carpeta institucional de argollas</td>
-                      <td>Papelería y dibujo</td>
-                      <td>$85.00</td>
-                      <td>18</td>
-                      <td>$1,530.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">ROP001</th>
-                      <td>Sudadera guinda con capucha</td>
-                      <td>Ropa institucional</td>
-                      <td>$420.00</td>
-                      <td>12</td>
-                      <td>$5,040.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">ROP002</th>
-                      <td>Playera polo institucional</td>
-                      <td>Ropa institucional</td>
-                      <td>$250.00</td>
-                      <td>20</td>
-                      <td>$5,000.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">ROP003</th>
-                      <td>Gorra bordada IPN</td>
-                      <td>Ropa institucional</td>
-                      <td>$140.00</td>
-                      <td>4</td>
-                      <td>$560.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-naranja">Bajo</span>
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">ROP004</th>
-                      <td>Chamarra deportiva guinda</td>
-                      <td>Ropa institucional</td>
-                      <td>$580.00</td>
-                      <td>8</td>
-                      <td>$4,640.00</td>
-                      <td>
-                        <span class="badge rounded-pill b-verde"
-                          >Disponible</span
-                        >
-                      </td>
-                      <td class="acciones">
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-editar"
-                          title="Editar producto"
-                          aria-label="Editar producto"
-                        >
-                          <img class="icono" src="img/iconos/pencil.svg" alt="" />
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-accion btn-eliminar"
-                          title="Eliminar producto"
-                          aria-label="Eliminar producto"
-                        >
-                          <img class="icono" src="img/iconos/trash-can.svg" alt="" />
-                        </button>
-                      </td>
-                    </tr>
+                  <tbody id="tablaInventario">
+                    <!-- Las filas las crea js/inventario.js con los datos de la base -->
                   </tbody>
                 </table>
               </div>
@@ -880,6 +331,7 @@
       </main>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/formato.js"></script>
     <script src="js/inventario.js"></script>
   </body>
 </html>

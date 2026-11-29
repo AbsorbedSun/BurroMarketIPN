@@ -15,7 +15,6 @@ var modalRegistro = new bootstrap.Modal(
   document.getElementById("modalRegistro"),
 );
 var vistaImagen = document.getElementById("prevImagenVista");
-var urlVistaPrevia = null; // dirección temporal de la imagen elegida
 
 /* Expresiones regulares */
 var patronCodigo = /^(ROP|PAP|ELE|LAB|ACC)[0-9]{3}$/; // prefijo + 3 dígitos
@@ -23,28 +22,6 @@ var patronNombre = /^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ ]+$/; // solo letras y 
 var patronPrecio = /^([0-9]+(\.[0-9]{1,2})?|\.[0-9]{1,2})$/; // hasta 2 decimales
 var patronEntero = /^[0-9]+$/; // solo dígitos
 var patronImagen = /\.(jpg|jpeg|png|webp)$/i; // extensiones permitidas
-
-// Códigos que ya existen en el inventario (para no repetirlos)
-var codigosExistentes = [
-  "ACC001",
-  "ACC002",
-  "ACC003",
-  "ELE001",
-  "ELE002",
-  "ELE003",
-  "LAB001",
-  "LAB002",
-  "LAB003",
-  "LAB004",
-  "PAP001",
-  "PAP002",
-  "PAP003",
-  "PAP004",
-  "ROP001",
-  "ROP002",
-  "ROP003",
-  "ROP004",
-];
 
 var campos = [
   categoria,
@@ -105,9 +82,8 @@ formulario.addEventListener("submit", function (evento) {
       codigo,
       "El prefijo del código debe coincidir con la categoría elegida.",
     );
-  } else if (codigosExistentes.indexOf(codigoTexto) !== -1) {
-    error(codigo, "Ese código ya existe en el inventario.");
   }
+  // Que el código no esté repetido lo revisa php/registrar-producto.php
 
   // Nombre: de 3 a 60 caracteres, solo letras y espacios
   var nombreTexto = nombre.value.trim();
@@ -166,33 +142,54 @@ formulario.addEventListener("submit", function (evento) {
     return;
   }
 
-  // Todo correcto: se muestran los datos en una ventana emergente
-  document.getElementById("prevCategoria").textContent =
-    categoria.options[categoria.selectedIndex].text;
-  document.getElementById("prevCodigo").textContent = codigoTexto;
-  document.getElementById("prevNombre").textContent = nombreTexto;
-  document.getElementById("prevPrecio").textContent =
-    "$" + precioNumero.toFixed(2);
-  document.getElementById("prevExistencias").textContent =
-    Number(existenciasTexto);
-  document.getElementById("prevDescripcion").textContent = descripcionTexto;
-  document.getElementById("prevImagen").textContent =
-    archivo.name + " (" + (archivo.size / 1024).toFixed(1) + " KB)";
+  // Todo correcto en el navegador: se envía a PHP para guardarlo en la base
+  var botonGuardar = formulario.querySelector("button");
+  botonGuardar.disabled = true;
 
-  // Vista previa de la imagen adjunta
-  if (urlVistaPrevia !== null) {
-    URL.revokeObjectURL(urlVistaPrevia);
-  }
-  urlVistaPrevia = URL.createObjectURL(archivo);
-  vistaImagen.src = urlVistaPrevia;
-  vistaImagen.alt = "Imagen de " + nombreTexto;
+  fetch("php/registrar-producto.php", {
+    method: "POST",
+    body: new FormData(formulario),
+  })
+    .then(function (respuesta) {
+      return respuesta.json();
+    })
+    .then(function (datos) {
+      botonGuardar.disabled = false;
 
-  modalRegistro.show();
+      if (!datos.ok) {
+        // Error que detectó el servidor (por ejemplo, código repetido)
+        alert(datos.mensaje);
+        if (datos.mensaje.indexOf("código") !== -1) {
+          codigo.classList.add("is-invalid");
+          codigo.focus();
+        }
+        return;
+      }
 
-  // Este código ya no se puede volver a usar en esta sesión
-  codigosExistentes.push(codigoTexto);
+      // Guardado: se muestran los datos en la ventana emergente
+      document.getElementById("prevCategoria").textContent =
+        categoria.options[categoria.selectedIndex].text;
+      document.getElementById("prevCodigo").textContent = datos.codigo;
+      document.getElementById("prevNombre").textContent = nombreTexto;
+      document.getElementById("prevPrecio").textContent =
+        "$" + precioNumero.toFixed(2);
+      document.getElementById("prevExistencias").textContent =
+        Number(existenciasTexto);
+      document.getElementById("prevDescripcion").textContent = descripcionTexto;
+      document.getElementById("prevImagen").textContent = datos.imagen;
 
-  // Se limpia el formulario para registrar otro producto
-  formulario.reset();
-  contador.textContent = "0 / 200";
+      // Imagen que quedó guardada en el servidor
+      vistaImagen.src = datos.imagen;
+      vistaImagen.alt = "Imagen de " + nombreTexto;
+
+      modalRegistro.show();
+
+      // Se limpia el formulario para registrar otro producto
+      formulario.reset();
+      contador.textContent = "0 / 200";
+    })
+    .catch(function () {
+      botonGuardar.disabled = false;
+      alert("No se pudo conectar con el servidor. Revisa que Apache y MySQL estén encendidos en XAMPP.");
+    });
 });

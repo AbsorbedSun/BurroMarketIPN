@@ -1,40 +1,57 @@
-// Inventario: buscador con validación + acciones de editar y eliminar
+// Inventario: tabla con los datos de php/inventario.php,
+// buscador con validación y acciones de editar y eliminar
 
 var formulario = document.querySelector("form");
 var campoBusqueda = document.getElementById("q");
 var campoCategoria = document.getElementById("cat");
-var cuerpoTabla = document.querySelector(".tabla-inventario tbody");
+var cuerpoTabla = document.getElementById("tablaInventario");
 var caption = document.querySelector(".tabla-inventario caption");
 
-// Las filas se consultan cada vez porque pueden eliminarse
-function obtenerFilas() {
-  return cuerpoTabla.querySelectorAll("tr");
-}
+var productos = []; // datos que llegaron de la base
 
-// Convierte "$1,234.50" en 1234.5
-function leerDinero(texto) {
-  return Number(texto.replace("$", "").replace(/,/g, ""));
-}
-
-// Convierte 1234.5 en "$1,234.50"
-function formatoDinero(numero) {
-  return (
-    "$" +
-    numero.toLocaleString("es-MX", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })
-  );
-}
-
-// Insignia de estado según las existencias
-function insigniaEstado(existencias) {
-  if (existencias === 0) {
+// Insignia de estado según las existencias y el stock mínimo
+function insigniaEstado(producto) {
+  if (producto.existencias === 0) {
     return '<span class="badge rounded-pill b-rojo">Agotado</span>';
-  } else if (existencias <= 5) {
+  } else if (producto.existencias <= producto.stockMinimo) {
     return '<span class="badge rounded-pill b-naranja">Bajo</span>';
   }
   return '<span class="badge rounded-pill b-verde">Disponible</span>';
+}
+
+// Crea la fila de un producto
+function htmlFila(producto, posicion) {
+  return (
+    '<tr data-posicion="' + posicion + '">' +
+    '<th scope="row">' + producto.codigo + "</th>" +
+    "<td>" + escaparHTML(producto.nombre) + "</td>" +
+    "<td>" + escaparHTML(producto.categoria) + "</td>" +
+    "<td>" + formatoDinero(producto.precio) + "</td>" +
+    "<td>" + producto.existencias + "</td>" +
+    "<td>" + formatoDinero(producto.precio * producto.existencias) + "</td>" +
+    "<td>" + insigniaEstado(producto) + "</td>" +
+    '<td class="acciones">' +
+    '<button type="button" class="btn btn-accion btn-editar" title="Editar producto" aria-label="Editar producto">' +
+    '<img class="icono" src="img/iconos/pencil.svg" alt="" /></button>' +
+    '<button type="button" class="btn btn-accion btn-eliminar" title="Eliminar producto" aria-label="Eliminar producto">' +
+    '<img class="icono" src="img/iconos/trash-can.svg" alt="" /></button>' +
+    "</td></tr>"
+  );
+}
+
+// Dibuja la tabla con todos los productos
+function dibujarTabla() {
+  var html = "";
+  for (var i = 0; i < productos.length; i++) {
+    html += htmlFila(productos[i], i);
+  }
+  cuerpoTabla.innerHTML = html;
+  filtrarTabla();
+}
+
+// Las filas se consultan cada vez porque la tabla se vuelve a dibujar
+function obtenerFilas() {
+  return cuerpoTabla.querySelectorAll("tr");
 }
 
 // Recalcula las tarjetas de resumen y el texto de la tabla
@@ -44,16 +61,17 @@ function actualizarResumen() {
   var valor = 0;
   var visibles = 0;
 
-  for (var i = 0; i < filas.length; i++) {
-    var celdas = filas[i].querySelectorAll("td");
-    unidades = unidades + Number(celdas[3].textContent);
-    valor = valor + leerDinero(celdas[4].textContent);
-    if (!filas[i].hidden) {
+  for (var i = 0; i < productos.length; i++) {
+    unidades = unidades + productos[i].existencias;
+    valor = valor + productos[i].precio * productos[i].existencias;
+  }
+  for (var j = 0; j < filas.length; j++) {
+    if (!filas[j].hidden) {
       visibles = visibles + 1;
     }
   }
 
-  document.getElementById("totalProductos").textContent = filas.length;
+  document.getElementById("totalProductos").textContent = productos.length;
   document.getElementById("totalUnidades").textContent =
     unidades.toLocaleString("es-MX");
   document.getElementById("totalValor").textContent = formatoDinero(valor);
@@ -71,13 +89,76 @@ function actualizarResumen() {
   }
 }
 
+// Muestra solo las filas que coinciden con el texto y la categoría.
+// Devuelve cuántas quedaron visibles.
+function filtrarTabla() {
+  var texto = campoBusqueda.value.trim().toLowerCase();
+  var categoria = campoCategoria.value;
+  var filas = obtenerFilas();
+  var visibles = 0;
+
+  for (var i = 0; i < filas.length; i++) {
+    var codigo = filas[i].querySelector("th").textContent.toLowerCase();
+    var nombre = filas[i].querySelector("td").textContent.toLowerCase();
+
+    var coincideTexto = codigo.includes(texto) || nombre.includes(texto);
+    var coincideCategoria =
+      categoria === "" || codigo.startsWith(categoria.toLowerCase());
+
+    if (coincideTexto && coincideCategoria) {
+      filas[i].hidden = false;
+      visibles = visibles + 1;
+    } else {
+      filas[i].hidden = true;
+    }
+  }
+
+  actualizarResumen();
+  return visibles;
+}
+
+// Pide los productos a la base de datos y dibuja la tabla
+function cargarInventario() {
+  fetch("php/inventario.php", { cache: "no-store" })
+    .then(function (respuesta) {
+      return respuesta.json();
+    })
+    .then(function (datos) {
+      if (datos.sesion === false) {
+        return; // sin sesión: sesion.js manda al login
+      }
+      if (!datos.ok) {
+        alert(datos.mensaje);
+        return;
+      }
+      productos = datos.productos;
+      dibujarTabla();
+      revisarSesion(); // actualiza la insignia de existencias bajas (sesion.js)
+    })
+    .catch(function () {
+      alert("No se pudo cargar el inventario. Revisa que Apache y MySQL estén encendidos en XAMPP.");
+    });
+}
+
+// Envía datos a un archivo PHP con POST y devuelve la respuesta JSON
+function enviar(archivo, datos) {
+  var formulario = new FormData();
+  for (var campo in datos) {
+    formulario.append(campo, datos[campo]);
+  }
+  return fetch(archivo, { method: "POST", body: formulario }).then(
+    function (respuesta) {
+      return respuesta.json();
+    },
+  );
+}
+
 /* ---------- Buscador ---------- */
 
 formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
   var texto = campoBusqueda.value.trim().toLowerCase();
-  var categoria = campoCategoria.value;
   var caracteresValidos = true;
 
   for (var j = 0; j < texto.length; j++) {
@@ -101,34 +182,8 @@ formulario.addEventListener("submit", function (evento) {
     alert("Máximo 30 caracteres.");
   } else if (!caracteresValidos) {
     alert("No se permiten caracteres especiales.");
-  } else {
-    // Filtrar la tabla
-
-    var filas = obtenerFilas();
-    var visibles = 0;
-
-    for (var i = 0; i < filas.length; i++) {
-      var codigo = filas[i].querySelector("th").textContent.toLowerCase();
-      var nombre = filas[i].querySelector("td").textContent.toLowerCase();
-
-      var coincideTexto = codigo.includes(texto) || nombre.includes(texto);
-
-      var coincideCategoria =
-        categoria === "" || codigo.startsWith(categoria.toLowerCase());
-
-      if (coincideTexto && coincideCategoria) {
-        filas[i].hidden = false;
-        visibles = visibles + 1;
-      } else {
-        filas[i].hidden = true;
-      }
-    }
-
-    actualizarResumen();
-
-    if (visibles === 0) {
-      alert("No se encontraron productos con ese criterio.");
-    }
+  } else if (filtrarTabla() === 0) {
+    alert("No se encontraron productos con ese criterio.");
   }
 });
 
@@ -152,7 +207,7 @@ var patronNombre = /^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ ]+$/; // solo letras y 
 var patronPrecio = /^([0-9]+(\.[0-9]{1,2})?|\.[0-9]{1,2})$/; // hasta 2 decimales
 var patronEntero = /^[0-9]+$/; // solo dígitos
 
-var filaSeleccionada = null; // fila que se está editando o eliminando
+var productoSeleccionado = null; // producto que se está editando o eliminando
 
 // Un solo escuchador para todos los botones de la tabla
 cuerpoTabla.addEventListener("click", function (evento) {
@@ -160,18 +215,16 @@ cuerpoTabla.addEventListener("click", function (evento) {
   if (!boton) {
     return;
   }
-  filaSeleccionada = boton.closest("tr");
-  var celdas = filaSeleccionada.querySelectorAll("td");
-  var codigo = filaSeleccionada.querySelector("th").textContent.trim();
-  var nombre = celdas[0].textContent.trim();
+  var fila = boton.closest("tr");
+  productoSeleccionado = productos[fila.dataset.posicion];
 
   if (boton.classList.contains("btn-editar")) {
-    editarCodigo.value = codigo;
-    editarCategoria.value = celdas[1].textContent.trim();
-    editarNombre.value = nombre;
-    editarPrecio.value = leerDinero(celdas[2].textContent).toFixed(2);
-    editarExistencias.value = celdas[3].textContent.trim();
-    editarSubtitulo.textContent = nombre;
+    editarCodigo.value = productoSeleccionado.codigo;
+    editarCategoria.value = productoSeleccionado.categoria;
+    editarNombre.value = productoSeleccionado.nombre;
+    editarPrecio.value = productoSeleccionado.precio.toFixed(2);
+    editarExistencias.value = productoSeleccionado.existencias;
+    editarSubtitulo.textContent = productoSeleccionado.nombre;
 
     // Limpiar errores de una edición anterior
     editarErrores.classList.add("d-none");
@@ -182,7 +235,7 @@ cuerpoTabla.addEventListener("click", function (evento) {
     modalEditar.show();
   } else if (boton.classList.contains("btn-eliminar")) {
     document.getElementById("eliminarNombre").textContent =
-      codigo + " · " + nombre;
+      productoSeleccionado.codigo + " · " + productoSeleccionado.nombre;
     modalEliminar.show();
   }
 });
@@ -242,27 +295,47 @@ formEditar.addEventListener("submit", function (evento) {
     return;
   }
 
-  // Todo correcto: se actualiza la fila
-  var existenciasNumero = Number(existenciasTexto);
-  var celdas = filaSeleccionada.querySelectorAll("td");
-  celdas[0].textContent = nombreTexto;
-  celdas[2].textContent = formatoDinero(precioNumero);
-  celdas[3].textContent = existenciasNumero;
-  celdas[4].textContent = formatoDinero(precioNumero * existenciasNumero);
-  celdas[5].innerHTML = insigniaEstado(existenciasNumero);
-
-  actualizarResumen();
-  modalEditar.hide();
+  // Todo correcto: se guarda en la base de datos
+  enviar("php/editar-producto.php", {
+    codigo: productoSeleccionado.codigo,
+    nombre: nombreTexto,
+    precio: precioNumero.toFixed(2),
+    existencias: Number(existenciasTexto),
+  })
+    .then(function (datos) {
+      if (!datos.ok) {
+        editarErrores.textContent = datos.mensaje;
+        editarErrores.classList.remove("d-none");
+        return;
+      }
+      modalEditar.hide();
+      cargarInventario();
+    })
+    .catch(function () {
+      alert("No se pudieron guardar los cambios. Revisa que Apache y MySQL estén encendidos.");
+    });
 });
 
 // Confirmar la eliminación del producto
 document
   .getElementById("btnConfirmarEliminar")
   .addEventListener("click", function () {
-    if (filaSeleccionada) {
-      filaSeleccionada.remove();
-      filaSeleccionada = null;
-      actualizarResumen();
+    if (!productoSeleccionado) {
+      return;
     }
-    modalEliminar.hide();
+    enviar("php/eliminar-producto.php", { codigo: productoSeleccionado.codigo })
+      .then(function (datos) {
+        modalEliminar.hide();
+        if (!datos.ok) {
+          alert(datos.mensaje);
+          return;
+        }
+        productoSeleccionado = null;
+        cargarInventario();
+      })
+      .catch(function () {
+        alert("No se pudo eliminar el producto. Revisa que Apache y MySQL estén encendidos.");
+      });
   });
+
+cargarInventario();

@@ -58,7 +58,7 @@
                 src="img/iconos/triangle-exclamation.svg"
                 alt="" /></span
             >Existencias bajas
-            <span class="badge rounded-pill text-bg-danger ms-auto">4</span></a
+            <span class="badge rounded-pill text-bg-danger ms-auto" id="insigniaBajas"></span></a
           >
           <div class="side-lab d-none d-lg-block">Cuenta</div>
           <a class="nav-link" href="catalogo.html"
@@ -66,7 +66,7 @@
               ><img class="icono" src="img/iconos/store.svg" alt="" /></span
             >Ver tienda</a
           >
-          <a class="nav-link" href="index.html"
+          <a class="nav-link" href="php/logout.php"
             ><span class="caja"
               ><img
                 class="icono"
@@ -98,7 +98,7 @@
           <div class="d-flex align-items-center gap-3">
             <span class="small"
               ><img class="icono" src="img/iconos/circle-user.svg" alt="" />
-              Administrador</span
+              <span id="usuarioActual">Administrador</span></span
             >
           </div>
         </header>
@@ -112,8 +112,8 @@
                 <p class="muted small">Todos los campos son obligatorios.</p>
                 <form
                   id="formRegistroProducto"
-                  action="registro-producto.html"
-                  method="get"
+                  action="php/registrar-producto.php"
+                  method="post"
                   enctype="multipart/form-data"
                   novalidate
                 >

@@ -55,7 +55,7 @@
                 src="img/iconos/triangle-exclamation.svg"
                 alt="" /></span
             >Existencias bajas
-            <span class="badge rounded-pill text-bg-danger ms-auto">4</span></a
+            <span class="badge rounded-pill text-bg-danger ms-auto" id="insigniaBajas"></span></a
           >
           <div class="side-lab d-none d-lg-block">Cuenta</div>
           <a class="nav-link" href="catalogo.html"
@@ -63,7 +63,7 @@
               ><img class="icono" src="img/iconos/store.svg" alt="" /></span
             >Ver tienda</a
           >
-          <a class="nav-link" href="index.html"
+          <a class="nav-link" href="php/logout.php"
             ><span class="caja"
               ><img
                 class="icono"
@@ -95,7 +95,7 @@
           <div class="d-flex align-items-center gap-3">
             <span class="small"
               ><img class="icono" src="img/iconos/circle-user.svg" alt="" />
-              Administrador</span
+              <span id="usuarioActual">Administrador</span></span
             >
           </div>
         </header>
@@ -107,7 +107,7 @@
               ><div class="card-body">
                 <span class="ic"
                   ><img class="icono" src="img/iconos/box.svg" alt="" /></span
-                ><b>18</b>Total de productos
+                ><b id="totalProductos">0</b>Total de productos
               </div></a
             >
           </div>
@@ -116,7 +116,7 @@
               ><div class="card-body">
                 <span class="ic"
                   ><img class="icono" src="img/iconos/coins.svg" alt="" /></span
-                ><b>$46,700.00</b>Valor del inventario
+                ><b id="valorInventario">$0.00</b>Valor del inventario
               </div></a
             >
           </div>
@@ -128,7 +128,7 @@
                     class="icono"
                     src="img/iconos/triangle-exclamation.svg"
                     alt="" /></span
-                ><b>4</b>Existencias bajas
+                ><b id="totalBajas">0</b>Existencias bajas
               </div></a
             >
           </div>
@@ -151,49 +151,12 @@
                       <th scope="col" class="text-end">Existencias</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <td>Bata de laboratorio blanca</td>
-                      <td>LAB001</td>
-                      <td class="text-end">
-                        <span class="badge rounded-2 b-rojo fs-6 px-3 py-2"
-                          >2 pzas</span
-                        >
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Set de plumas y marcatextos</td>
-                      <td>PAP003</td>
-                      <td class="text-end">
-                        <span class="badge rounded-2 b-rojo fs-6 px-3 py-2"
-                          >3 pzas</span
-                        >
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Gorra bordada IPN</td>
-                      <td>ROP003</td>
-                      <td class="text-end">
-                        <span class="badge rounded-2 b-rojo fs-6 px-3 py-2"
-                          >4 pzas</span
-                        >
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Calculadora científica</td>
-                      <td>ELE001</td>
-                      <td class="text-end">
-                        <span class="badge rounded-2 b-rojo fs-6 px-3 py-2"
-                          >5 pzas</span
-                        >
-                      </td>
-                    </tr>
-                  </tbody>
+                  <tbody id="tablaBajas"></tbody>
                 </table>
                 <a
                   class="btn btn-az rounded-2 px-4 mt-3"
                   href="existencias-bajas.html"
-                  >Ver todas (4)</a
+                  >Ver todas (<span id="verTodasBajas">0</span>)</a
                 >
               </div>
             </section>
@@ -234,38 +197,7 @@
                     <th scope="col">Existencias</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>Llavero escudo IPN</td>
-                    <td>Accesorios y souvenirs</td>
-                    <td>$35.00</td>
-                    <td>50 pzas</td>
-                  </tr>
-                  <tr>
-                    <td>Mochila institucional</td>
-                    <td>Accesorios y souvenirs</td>
-                    <td>$480.00</td>
-                    <td>7 pzas</td>
-                  </tr>
-                  <tr>
-                    <td>Termo guinda con logo</td>
-                    <td>Accesorios y souvenirs</td>
-                    <td>$190.00</td>
-                    <td>11 pzas</td>
-                  </tr>
-                  <tr>
-                    <td>Kit de herramientas para electrónica</td>
-                    <td>Laboratorio y taller</td>
-                    <td>$260.00</td>
-                    <td>15 pzas</td>
-                  </tr>
-                  <tr>
-                    <td>Multímetro digital</td>
-                    <td>Laboratorio y taller</td>
-                    <td>$350.00</td>
-                    <td>9 pzas</td>
-                  </tr>
-                </tbody>
+                <tbody id="tablaUltimos"></tbody>
               </table>
             </div>
           </div>
@@ -279,5 +211,7 @@
         </footer>
       </main>
     </div>
+    <script src="js/formato.js"></script>
+    <script src="js/panel.js"></script>
   </body>
 </html>
