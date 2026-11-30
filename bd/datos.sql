@@ -27,8 +27,7 @@ ALTER TABLE roles       AUTO_INCREMENT = 1;
 --  Roles
 -- -------------------------------------------------------------
 INSERT INTO roles (id_rol, nombre) VALUES
-  (1, 'Administrador'),
-  (2, 'Encargado de almacén');
+  (1, 'Administrador');
 
 -- -------------------------------------------------------------
 --  Usuarios
