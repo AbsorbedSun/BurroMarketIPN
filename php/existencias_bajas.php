@@ -1,9 +1,9 @@
 <?php
-// Productos por agotarse: existencias menores o iguales a $STOCK_MINIMO (conexion.php)
 require "conexion.php";
 require "sesion.php";
 requiereSesion();
 
+// Se obtienen los productos con existencias bajas
 $sql = "SELECT p.codigo, p.nombre, p.existencias,
                c.nombre AS categoria
         FROM productos p

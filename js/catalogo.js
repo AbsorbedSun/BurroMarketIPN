@@ -20,15 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Solo letras, números, espacios y vocales acentuadas
   function tieneCaracteresValidos(texto) {
-    for (let i = 0; i < texto.length; i++) {
-      const c = texto[i].toLowerCase();
-      const esLetra = c >= "a" && c <= "z";
-      const esNumero = c >= "0" && c <= "9";
-      if (!esLetra && !esNumero && c !== " " && !"áéíóúüñ".includes(c)) {
-        return false;
-      }
-    }
-    return true;
+    return /^[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ ]*$/.test(texto);
   }
 
   // Texto y color del estado según las existencias
@@ -148,11 +140,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const texto = inputBusqueda.value.trim();
 
     if (texto.length === 1) {
-      alert("Escribe al menos 2 caracteres.");
+      mostrarAviso("Escribe al menos 2 caracteres.");
     } else if (texto.length > 50) {
-      alert("Máximo 50 caracteres.");
+      mostrarAviso("Máximo 50 caracteres.");
     } else if (!tieneCaracteresValidos(texto)) {
-      alert("No se permiten caracteres especiales.");
+      mostrarAviso("No se permiten caracteres especiales.");
     } else {
       const visibles = filtrarCatalogo();
 
@@ -162,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (visibles === 0) {
-        alert("No se encontraron productos con ese criterio.");
+        mostrarAviso("No se encontraron productos con ese criterio.", "info");
       }
     }
   });
@@ -197,6 +189,17 @@ document.addEventListener("DOMContentLoaded", () => {
         html += htmlTarjeta(productos[i], i);
       }
       lista.innerHTML = html;
+
+      // Si la imagen de un producto no se encuentra, se muestra el ícono de su categoría
+      const fotos = lista.querySelectorAll("img.foto");
+      for (let i = 0; i < fotos.length; i++) {
+        fotos[i].addEventListener("error", function () {
+          const producto = productos[this.closest("[data-posicion]").dataset.posicion];
+          this.outerHTML =
+            `<div class="foto ph c-${producto.prefijo}" role="img" aria-label="${escaparHTML(producto.nombre)}">` +
+            `<img class="icono" src="${escaparHTML(producto.icono)}" alt="" /></div>`;
+        });
+      }
 
       const tarjetas = lista.querySelectorAll(".card.prod");
       for (let i = 0; i < tarjetas.length; i++) {

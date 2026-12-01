@@ -1,9 +1,7 @@
 <?php
-// Productos del catálogo público, con su oferta vigente (si tienen)
 require "conexion.php";
 
-// Primero los productos en oferta (como en el diseño) y luego por nombre.
-// Un producto debe tener como máximo una oferta vigente a la vez.
+// Se obtienen los productos activos con su oferta vigente
 $sql = "SELECT p.codigo, p.nombre, p.descripcion, p.precio, p.existencias, p.imagen,
                c.prefijo, c.nombre AS categoria, c.icono,
                o.porcentaje

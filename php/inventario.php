@@ -1,10 +1,10 @@
 <?php
-// Tabla de inventario: todos los productos activos
 require "conexion.php";
 require "sesion.php";
-requiereSesion();
+requiereAdministrador();
 
-$sql = "SELECT p.codigo, p.nombre, p.precio, p.existencias,
+// Se obtienen los productos del inventario
+$sql = "SELECT p.codigo, p.nombre, p.precio, p.existencias, p.descripcion,
                c.prefijo, c.nombre AS categoria
         FROM productos p
         INNER JOIN categorias c ON c.id_categoria = p.id_categoria
@@ -21,6 +21,7 @@ while ($fila = mysqli_fetch_assoc($resultado)) {
         "categoria" => $fila["categoria"],
         "precio" => (float) $fila["precio"],
         "existencias" => (int) $fila["existencias"],
+        "descripcion" => $fila["descripcion"],
         "stockMinimo" => $STOCK_MINIMO
     );
 }

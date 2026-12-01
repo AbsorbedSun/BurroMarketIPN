@@ -10,7 +10,7 @@ fetch("php/panel.php", { cache: "no-store" })
       return; // sin sesión: sesion.js manda al login
     }
     if (!datos.ok) {
-      alert(datos.mensaje);
+      mostrarAviso(datos.mensaje);
       return;
     }
 
@@ -52,5 +52,5 @@ fetch("php/panel.php", { cache: "no-store" })
     document.getElementById("tablaUltimos").innerHTML = filas;
   })
   .catch(function () {
-    alert("No se pudieron cargar los datos del panel. Revisa que Apache y MySQL estén encendidos en XAMPP.");
+    mostrarAviso("No se pudieron cargar los datos del panel. Revisa que Apache y MySQL estén encendidos en XAMPP.");
   });

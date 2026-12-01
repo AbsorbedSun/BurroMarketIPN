@@ -1,15 +1,9 @@
--- =============================================================
---  BurroMarket IPN · Datos iniciales
---  Importar DESPUÉS de estructuraBD.sql. Se puede volver a importar:
---  primero borra los datos que haya y luego los inserta de nuevo.
--- =============================================================
-
--- Los acentos y la ñ se leen en UTF-8
+-- Importar después de estructuraBD.sql
 SET NAMES utf8mb4;
 
 USE burromarket;
 
--- Se borra en orden inverso para no romper las llaves foráneas
+-- Se vacían las tablas (hijas primero)
 DELETE FROM movimientos;
 DELETE FROM ofertas;
 DELETE FROM productos;
@@ -23,33 +17,24 @@ ALTER TABLE categorias  AUTO_INCREMENT = 1;
 ALTER TABLE usuarios    AUTO_INCREMENT = 1;
 ALTER TABLE roles       AUTO_INCREMENT = 1;
 
--- -------------------------------------------------------------
---  Roles
--- -------------------------------------------------------------
 INSERT INTO roles (id_rol, nombre) VALUES
-  (1, 'Administrador');
+  (1, 'Administrador'),
+  (2, 'Encargado de almacén'),
+  (3, 'Cliente');
 
--- -------------------------------------------------------------
---  Usuarios
---    admin@escom.ipn.mx    / admin123
--- -------------------------------------------------------------
+-- Contraseñas: admin123, almacen123, cliente123
 INSERT INTO usuarios (id_usuario, id_rol, nombre, correo, contrasena) VALUES
-  (1, 1, 'Administrador',        'admin@escom.ipn.mx',   '$2y$10$ptG2OSjgZUb2lDNQsjUua.O0Aye8aPsrTyXchONoqJAIlmvkvv3j6');
+  (1, 1, 'Administrador',        'admin@escom.ipn.mx',   '$2y$10$ptG2OSjgZUb2lDNQsjUua.O0Aye8aPsrTyXchONoqJAIlmvkvv3j6'),
+  (2, 2, 'Encargado de almacén', 'almacen@escom.ipn.mx', '$2y$10$bELWtujlxg8vijq7d4lzce08L/OIxkpfqsjovCRSxqAX6LJqUQL6K'),
+  (3, 3, 'Juan Pérez',           'cliente@correo.com',   '$2y$10$rUgm7/fLmg.meRdNb.OZ3.3kIYqbMxZqT3K8Mgoav49Mxq6n0M6YW');
 
--- -------------------------------------------------------------
---  Categorías
--- -------------------------------------------------------------
 INSERT INTO categorias (id_categoria, prefijo, nombre, icono) VALUES
   (1, 'PAP', 'Papelería y dibujo',     'img/iconos/pencil.svg'),
   (2, 'ELE', 'Electrónica y cómputo',  'img/iconos/microchip.svg'),
   (3, 'LAB', 'Laboratorio y taller',   'img/iconos/flask.svg'),
-  (4, 'ACC', 'Accesorios y souvenirs', 'img/iconos/mug-hot.svg'),
+  (4, 'ACC', 'Accesorios y souvenirs', 'img/iconos/mug_hot.svg'),
   (5, 'ROP', 'Ropa institucional',     'img/iconos/shirt.svg');
 
--- -------------------------------------------------------------
---  Productos (18)
---  Las imágenes son archivos de la carpeta img/productos/
--- -------------------------------------------------------------
 INSERT INTO productos (codigo, id_categoria, nombre, precio, existencias, descripcion, imagen) VALUES
   ('PAP001', 1, 'Cuaderno profesional cuadro grande',    55.00, 40, 'Cuaderno profesional de 100 hojas con cuadro grande, pasta dura.', 'img/productos/PAP001.png'),
   ('PAP002', 1, 'Juego de escuadras y regla',            60.00, 25, 'Juego de dos escuadras y una regla de 30 cm para dibujo técnico.', 'img/productos/PAP002.png'),
@@ -70,9 +55,6 @@ INSERT INTO productos (codigo, id_categoria, nombre, precio, existencias, descri
   ('ROP003', 5, 'Gorra bordada IPN',                    140.00,  4, 'Gorra ajustable con el escudo del IPN bordado al frente.', 'img/productos/ROP003.png'),
   ('ROP004', 5, 'Chamarra deportiva guinda',            580.00,  8, 'Chamarra deportiva ligera con cierre completo y detalles en blanco.', 'img/productos/ROP004.png');
 
--- -------------------------------------------------------------
---  Ofertas vigentes (5)
--- -------------------------------------------------------------
 INSERT INTO ofertas (codigo, porcentaje, fecha_inicio, fecha_fin) VALUES
   ('LAB001', 20, '2026-11-01', '2027-02-28'),
   ('ELE001', 15, '2026-11-01', '2027-02-28'),
@@ -80,10 +62,6 @@ INSERT INTO ofertas (codigo, porcentaje, fecha_inicio, fecha_fin) VALUES
   ('ELE003', 10, '2026-11-01', '2027-02-28'),
   ('ACC002', 10, '2026-11-01', '2027-02-28');
 
--- -------------------------------------------------------------
---  Movimientos: la carga inicial de cada producto queda en la
---  bitácora como una entrada hecha por el administrador
--- -------------------------------------------------------------
 INSERT INTO movimientos (codigo, id_usuario, tipo, cantidad, existencias_despues, motivo, fecha) VALUES
   ('PAP001', 1, 'entrada', 40, 40, 'Inventario inicial', '2026-11-01 09:00:00'),
   ('PAP002', 1, 'entrada', 25, 25, 'Inventario inicial', '2026-11-01 09:00:00'),

@@ -1,4 +1,4 @@
-// Existencias bajas: tarjetas con los datos de php/existencias-bajas.php
+// Existencias bajas: tarjetas con los datos de php/existencias_bajas.php
 // y validación de «Cantidad a agregar» antes de reabastecer
 
 var lista = document.getElementById("listaBajas");
@@ -17,8 +17,9 @@ var patronCantidad = /^[0-9]+$/;
 // Marca el campo en rojo, avisa y deja el cursor en él
 function marcarError(campo, mensaje) {
   campo.classList.add("is-invalid");
-  alert(mensaje);
-  campo.focus();
+  mostrarAviso(mensaje, "error", function () {
+    campo.focus();
+  });
 }
 
 // Crea la tarjeta de un producto por agotarse
@@ -57,7 +58,7 @@ function htmlTarjeta(producto, posicion) {
 
 // Pide los productos por agotarse y dibuja las tarjetas
 function cargarBajas() {
-  fetch("php/existencias-bajas.php", { cache: "no-store" })
+  fetch("php/existencias_bajas.php", { cache: "no-store" })
     .then(function (respuesta) {
       return respuesta.json();
     })
@@ -66,7 +67,7 @@ function cargarBajas() {
         return; // sin sesión: sesion.js manda al login
       }
       if (!datos.ok) {
-        alert(datos.mensaje);
+        mostrarAviso(datos.mensaje);
         return;
       }
       productos = datos.productos;
@@ -88,7 +89,7 @@ function cargarBajas() {
       revisarSesion(); // actualiza la insignia de la barra lateral (sesion.js)
     })
     .catch(function () {
-      alert("No se pudieron cargar los productos. Revisa que Apache y MySQL estén encendidos en XAMPP.");
+      mostrarAviso("No se pudieron cargar los productos. Revisa que Apache y MySQL estén encendidos en XAMPP.");
     });
 }
 
@@ -135,11 +136,11 @@ formulario.addEventListener("submit", function (evento) {
           return;
         }
         modalReabastecer.hide();
-        alert(datos.mensaje);
+        mostrarAviso(datos.mensaje, "exito");
         cargarBajas();
       })
       .catch(function () {
-        alert("No se pudo guardar. Revisa que Apache y MySQL estén encendidos en XAMPP.");
+        mostrarAviso("No se pudo guardar. Revisa que Apache y MySQL estén encendidos en XAMPP.");
       });
   }
 });

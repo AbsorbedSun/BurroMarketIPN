@@ -262,3 +262,55 @@
   padding: 1.5rem 1.8rem 2rem;
   border: 0;
 }
+
+/* Ventana de aviso (js/aviso.js): reemplaza a los alert() */
+.modal-aviso {
+  z-index: 1075; /* encima de otra ventana abierta */
+}
+.modal-backdrop.fondo-aviso {
+  z-index: 1070;
+}
+.aviso-ic {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+}
+.aviso-error {
+  background: #fbd9cf;
+}
+.aviso-exito {
+  background: #d6f0f6;
+}
+.aviso-info {
+  background: #ffe8d1;
+}
+.aviso-texto {
+  color: var(--ink);
+}
+
+/* Saludo al usuario con sesión: «Hola, nombre» */
+.saludo-usuario {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem 0.4rem 0.45rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(23, 47, 55, 0.12);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.saludo-usuario .avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+}
+.saludo-usuario b {
+  color: var(--ink);
+}

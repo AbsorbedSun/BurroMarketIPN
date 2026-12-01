@@ -34,7 +34,7 @@ function htmlFila(producto, posicion) {
     '<button type="button" class="btn btn-accion btn-editar" title="Editar producto" aria-label="Editar producto">' +
     '<img class="icono" src="img/iconos/pencil.svg" alt="" /></button>' +
     '<button type="button" class="btn btn-accion btn-eliminar" title="Eliminar producto" aria-label="Eliminar producto">' +
-    '<img class="icono" src="img/iconos/trash-can.svg" alt="" /></button>' +
+    '<img class="icono" src="img/iconos/trash_can.svg" alt="" /></button>' +
     "</td></tr>"
   );
 }
@@ -128,7 +128,7 @@ function cargarInventario() {
         return; // sin sesión: sesion.js manda al login
       }
       if (!datos.ok) {
-        alert(datos.mensaje);
+        mostrarAviso(datos.mensaje);
         return;
       }
       productos = datos.productos;
@@ -136,7 +136,7 @@ function cargarInventario() {
       revisarSesion(); // actualiza la insignia de existencias bajas (sesion.js)
     })
     .catch(function () {
-      alert("No se pudo cargar el inventario. Revisa que Apache y MySQL estén encendidos en XAMPP.");
+      mostrarAviso("No se pudo cargar el inventario. Revisa que Apache y MySQL estén encendidos en XAMPP.");
     });
 }
 
@@ -159,31 +159,20 @@ formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
   var texto = campoBusqueda.value.trim().toLowerCase();
-  var caracteresValidos = true;
 
-  for (var j = 0; j < texto.length; j++) {
-    var caracter = texto[j];
-
-    if (
-      !(caracter >= "a" && caracter <= "z") &&
-      !(caracter >= "0" && caracter <= "9") &&
-      caracter !== " " &&
-      !"áéíóúüñ".includes(caracter)
-    ) {
-      caracteresValidos = false;
-    }
-  }
+  // Solo letras, números y espacios
+  var caracteresValidos = /^[a-z0-9áéíóúüñ ]*$/.test(texto);
 
   // Validaciones
 
   if (texto.length === 1) {
-    alert("Escribe al menos 2 caracteres.");
+    mostrarAviso("Escribe al menos 2 caracteres.");
   } else if (texto.length > 30) {
-    alert("Máximo 30 caracteres.");
+    mostrarAviso("Máximo 30 caracteres.");
   } else if (!caracteresValidos) {
-    alert("No se permiten caracteres especiales.");
+    mostrarAviso("No se permiten caracteres especiales.");
   } else if (filtrarTabla() === 0) {
-    alert("No se encontraron productos con ese criterio.");
+    mostrarAviso("No se encontraron productos con ese criterio.", "info");
   }
 });
 
@@ -200,12 +189,14 @@ var editarCategoria = document.getElementById("editarCategoria");
 var editarNombre = document.getElementById("editarNombre");
 var editarPrecio = document.getElementById("editarPrecio");
 var editarExistencias = document.getElementById("editarExistencias");
+var editarDescripcion = document.getElementById("editarDescripcion");
 var editarErrores = document.getElementById("editarErrores");
 var editarSubtitulo = document.getElementById("editarSubtitulo");
 
 var patronNombre = /^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ ]+$/; // solo letras y espacios
 var patronPrecio = /^([0-9]+(\.[0-9]{1,2})?|\.[0-9]{1,2})$/; // hasta 2 decimales
 var patronEntero = /^[0-9]+$/; // solo dígitos
+var patronDescripcion = /^[\s\S]{10,200}$/; // de 10 a 200 caracteres
 
 var productoSeleccionado = null; // producto que se está editando o eliminando
 
@@ -224,6 +215,7 @@ cuerpoTabla.addEventListener("click", function (evento) {
     editarNombre.value = productoSeleccionado.nombre;
     editarPrecio.value = productoSeleccionado.precio.toFixed(2);
     editarExistencias.value = productoSeleccionado.existencias;
+    editarDescripcion.value = productoSeleccionado.descripcion;
     editarSubtitulo.textContent = productoSeleccionado.nombre;
 
     // Limpiar errores de una edición anterior
@@ -231,6 +223,7 @@ cuerpoTabla.addEventListener("click", function (evento) {
     editarNombre.classList.remove("is-invalid");
     editarPrecio.classList.remove("is-invalid");
     editarExistencias.classList.remove("is-invalid");
+    editarDescripcion.classList.remove("is-invalid");
 
     modalEditar.show();
   } else if (boton.classList.contains("btn-eliminar")) {
@@ -258,6 +251,7 @@ formEditar.addEventListener("submit", function (evento) {
   editarNombre.classList.remove("is-invalid");
   editarPrecio.classList.remove("is-invalid");
   editarExistencias.classList.remove("is-invalid");
+  editarDescripcion.classList.remove("is-invalid");
 
   // Nombre: de 3 a 60 caracteres, solo letras y espacios
   var nombreTexto = editarNombre.value.trim();
@@ -288,6 +282,12 @@ formEditar.addEventListener("submit", function (evento) {
     marcar(editarExistencias, "Las existencias deben estar entre 0 y 10,000.");
   }
 
+  // Descripción: de 10 a 200 caracteres
+  var descripcionTexto = editarDescripcion.value.trim();
+  if (patronDescripcion.test(descripcionTexto) === false) {
+    marcar(editarDescripcion, "La descripción debe tener de 10 a 200 caracteres.");
+  }
+
   if (errores.length > 0) {
     editarErrores.innerHTML = errores.join("<br />");
     editarErrores.classList.remove("d-none");
@@ -296,11 +296,12 @@ formEditar.addEventListener("submit", function (evento) {
   }
 
   // Todo correcto: se guarda en la base de datos
-  enviar("php/editar-producto.php", {
+  enviar("php/editar_producto.php", {
     codigo: productoSeleccionado.codigo,
     nombre: nombreTexto,
     precio: precioNumero.toFixed(2),
     existencias: Number(existenciasTexto),
+    descripcion: descripcionTexto,
   })
     .then(function (datos) {
       if (!datos.ok) {
@@ -312,7 +313,7 @@ formEditar.addEventListener("submit", function (evento) {
       cargarInventario();
     })
     .catch(function () {
-      alert("No se pudieron guardar los cambios. Revisa que Apache y MySQL estén encendidos.");
+      mostrarAviso("No se pudieron guardar los cambios. Revisa que Apache y MySQL estén encendidos.");
     });
 });
 
@@ -323,18 +324,18 @@ document
     if (!productoSeleccionado) {
       return;
     }
-    enviar("php/eliminar-producto.php", { codigo: productoSeleccionado.codigo })
+    enviar("php/eliminar_producto.php", { codigo: productoSeleccionado.codigo })
       .then(function (datos) {
         modalEliminar.hide();
         if (!datos.ok) {
-          alert(datos.mensaje);
+          mostrarAviso(datos.mensaje);
           return;
         }
         productoSeleccionado = null;
         cargarInventario();
       })
       .catch(function () {
-        alert("No se pudo eliminar el producto. Revisa que Apache y MySQL estén encendidos.");
+        mostrarAviso("No se pudo eliminar el producto. Revisa que Apache y MySQL estén encendidos.");
       });
   });
 

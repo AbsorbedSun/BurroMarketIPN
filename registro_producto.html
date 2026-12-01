@@ -16,7 +16,7 @@
     <link href="css/base.css" rel="stylesheet" />
     <link href="css/componentes.css" rel="stylesheet" />
     <link href="css/admin.css" rel="stylesheet" />
-    <link href="css/paginas/registro-producto.css" rel="stylesheet" />
+    <link href="css/paginas/registro_producto.css" rel="stylesheet" />
     <script src="js/sesion.js"></script>
   </head>
   <body>
@@ -38,11 +38,11 @@
           <a
             class="nav-link active"
             aria-current="page"
-            href="registro-producto.html"
+            href="registro_producto.html"
             ><span class="caja"
               ><img
                 class="icono"
-                src="img/iconos/square-plus.svg"
+                src="img/iconos/square_plus.svg"
                 alt="" /></span
             >Registrar producto</a
           >
@@ -51,14 +51,19 @@
               ><img class="icono" src="img/iconos/table.svg" alt="" /></span
             >Inventario</a
           >
-          <a class="nav-link" href="existencias-bajas.html"
+          <a class="nav-link" href="existencias_bajas.html"
             ><span class="caja"
               ><img
                 class="icono"
-                src="img/iconos/triangle-exclamation.svg"
+                src="img/iconos/triangle_exclamation.svg"
                 alt="" /></span
             >Existencias bajas
             <span class="badge rounded-pill text-bg-danger ms-auto" id="insigniaBajas"></span></a
+          >
+          <a class="nav-link" href="usuarios.html"
+            ><span class="caja"
+              ><img class="icono" src="img/iconos/user.svg" alt="" /></span
+            >Usuarios</a
           >
           <div class="side-lab d-none d-lg-block">Cuenta</div>
           <a class="nav-link" href="catalogo.html"
@@ -70,7 +75,7 @@
             ><span class="caja"
               ><img
                 class="icono"
-                src="img/iconos/right-from-bracket.svg"
+                src="img/iconos/right_from_bracket.svg"
                 alt="" /></span
             >Cerrar sesión</a
           >
@@ -96,9 +101,10 @@
             <h1 class="h4 m-0">Registrar producto</h1>
           </div>
           <div class="d-flex align-items-center gap-3">
-            <span class="small"
-              ><img class="icono" src="img/iconos/circle-user.svg" alt="" />
-              <span id="usuarioActual">Administrador</span></span
+            <span class="saludo-usuario"
+              ><span class="avatar"
+                ><img class="icono" src="img/iconos/user.svg" alt="" /></span
+              >Hola, <b id="usuarioActual">Administrador</b></span
             >
           </div>
         </header>
@@ -112,7 +118,7 @@
                 <p class="muted small">Todos los campos son obligatorios.</p>
                 <form
                   id="formRegistroProducto"
-                  action="php/registrar-producto.php"
+                  action="php/registrar_producto.php"
                   method="post"
                   enctype="multipart/form-data"
                   novalidate
@@ -202,15 +208,18 @@
                       />
                     </div>
                   </div>
-                  <!-- Mensajes de validación (los llena js/validar-producto.js) -->
+                  <!-- Mensajes de validación (los llena js/validar_producto.js) -->
                   <div
                     id="alertaValidacion"
                     class="alert alert-danger py-2 px-3 small mt-3 mb-0 d-none"
                     role="alert"
                   ></div>
-                  <button class="btn btn-pr w-100 mt-3">
-                    Guardar producto
-                  </button>
+                  <div class="d-flex gap-2 mt-3">
+                    <button type="submit" class="btn btn-pr flex-grow-1">
+                      Registrar
+                    </button>
+                    <button type="reset" class="btn btn-out">Limpiar</button>
+                  </div>
                 </form>
               </div>
 
@@ -220,16 +229,16 @@
                   <div class="card-body">
                     <img
                       class="img-registro"
-                      src="img/registro-producto.svg"
+                      src="img/registro_producto.svg"
                       alt="Ilustración de una caja y una lista de registro"
                     />
                     <h2 class="h5 mt-4">Registra tus productos</h2>
                     <p class="small">
-                      Cuando guardes el producto se abrirá una ventana con todos
-                      sus datos y la confirmación del registro.
+                      Al presionar «Registrar» verás todos los datos para
+                      revisarlos. Se guardan hasta que presiones «Aceptar».
                     </p>
-                    <a class="btn btn-light btn-sm" href="inventario.html"
-                      >Ver en inventario</a
+                    <a class="btn btn-light btn-sm" href="catalogo.html"
+                      >Ver el catálogo</a
                     >
                   </div>
                 </div>
@@ -238,65 +247,70 @@
           </div>
         </div>
 
-        <!-- Ventana emergente: producto registrado (la llena js/validar-producto.js) -->
+        <!-- Ventana emergente: confirmar los datos antes de guardar (la llena js/validar_producto.js) -->
         <div
           class="modal fade"
           id="modalRegistro"
           tabindex="-1"
           aria-labelledby="modalRegistroTitulo"
           aria-hidden="true"
+          data-bs-backdrop="static"
         >
           <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content popup">
-              <button
-                type="button"
-                class="btn-close ms-auto"
-                data-bs-dismiss="modal"
-                aria-label="Cerrar"
-              ></button>
-              <div class="text-center">
+              <!-- Paso 1: revisar los datos -->
+              <div id="pasoConfirmar">
+                <div class="text-center">
+                  <span class="exito-ic mx-auto mb-2"
+                    ><img
+                      class="icono"
+                      src="img/iconos/clipboard_check.svg"
+                      alt=""
+                  /></span>
+                  <h2 class="h5 mb-3" id="modalRegistroTitulo">
+                    Hola “<b id="confUsuario"></b>”, el producto que estás
+                    registrando es:
+                  </h2>
+                </div>
+                <dl class="row resumen-registro small mb-4">
+                  <dt class="col-5">Código:</dt>
+                  <dd class="col-7" id="confCodigo"></dd>
+                  <dt class="col-5">Nombre:</dt>
+                  <dd class="col-7" id="confNombre"></dd>
+                  <dt class="col-5">Categoría:</dt>
+                  <dd class="col-7" id="confCategoria"></dd>
+                  <dt class="col-5">Precio:</dt>
+                  <dd class="col-7" id="confPrecio"></dd>
+                  <dt class="col-5">Existencias:</dt>
+                  <dd class="col-7" id="confExistencias"></dd>
+                  <dt class="col-5">Descripción:</dt>
+                  <dd class="col-7" id="confDescripcion"></dd>
+                  <dt class="col-5">Imagen:</dt>
+                  <dd class="col-7 text-break" id="confImagen"></dd>
+                </dl>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-out w-50" id="btnModificar">
+                    Modificar
+                  </button>
+                  <button type="button" class="btn btn-pr w-50" id="btnAceptar">
+                    Aceptar
+                  </button>
+                </div>
+              </div>
+
+              <!-- Paso 2: datos guardados -->
+              <div id="pasoGuardado" class="text-center d-none">
                 <span class="exito-ic mx-auto mb-2"
                   ><img
                     class="icono"
-                    src="img/iconos/clipboard-check.svg"
+                    src="img/iconos/clipboard_check.svg"
                     alt=""
                 /></span>
-                <h2 class="h4 mb-1" id="modalRegistroTitulo">
-                  ¡Producto registrado exitosamente!
-                </h2>
-                <p class="muted small">Estos son los datos que se guardaron:</p>
-              </div>
-              <img
-                id="prevImagenVista"
-                class="foto mb-3"
-                src=""
-                alt="Vista previa de la imagen del producto"
-              />
-              <dl class="row resumen-registro small mb-4">
-                <dt class="col-5">Categoría</dt>
-                <dd class="col-7" id="prevCategoria"></dd>
-                <dt class="col-5">Código</dt>
-                <dd class="col-7" id="prevCodigo"></dd>
-                <dt class="col-5">Nombre</dt>
-                <dd class="col-7" id="prevNombre"></dd>
-                <dt class="col-5">Precio</dt>
-                <dd class="col-7" id="prevPrecio"></dd>
-                <dt class="col-5">Existencias</dt>
-                <dd class="col-7" id="prevExistencias"></dd>
-                <dt class="col-5">Descripción</dt>
-                <dd class="col-7" id="prevDescripcion"></dd>
-                <dt class="col-5">Imagen</dt>
-                <dd class="col-7 text-break" id="prevImagen"></dd>
-              </dl>
-              <div class="d-flex gap-2">
-                <a class="btn btn-out w-50" href="inventario.html"
-                  >Ver inventario</a
-                >
-                <button
-                  type="button"
-                  class="btn btn-pr w-50"
-                  data-bs-dismiss="modal"
-                >
+                <h2 class="h4 mb-2">¡Tus datos fueron guardados correctamente!</h2>
+                <p class="muted small mb-4">
+                  El producto ya aparece en el inventario y en el catálogo.
+                </p>
+                <button type="button" class="btn btn-pr w-100" data-bs-dismiss="modal">
                   Registrar otro
                 </button>
               </div>
@@ -313,6 +327,7 @@
       </main>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/validar-producto.js"></script>
+    <script src="js/aviso.js"></script>
+    <script src="js/validar_producto.js"></script>
   </body>
 </html>

@@ -16,7 +16,7 @@
     <link href="css/base.css" rel="stylesheet" />
     <link href="css/componentes.css" rel="stylesheet" />
     <link href="css/admin.css" rel="stylesheet" />
-    <link href="css/paginas/existencias-bajas.css" rel="stylesheet" />
+    <link href="css/paginas/existencias_bajas.css" rel="stylesheet" />
     <script src="js/sesion.js"></script>
   </head>
   <body>
@@ -35,11 +35,11 @@
               ><img class="icono" src="img/iconos/house.svg" alt="" /></span
             >Dashboard</a
           >
-          <a class="nav-link" href="registro-producto.html"
+          <a class="nav-link" href="registro_producto.html"
             ><span class="caja"
               ><img
                 class="icono"
-                src="img/iconos/square-plus.svg"
+                src="img/iconos/square_plus.svg"
                 alt="" /></span
             >Registrar producto</a
           >
@@ -51,14 +51,19 @@
           <a
             class="nav-link active"
             aria-current="page"
-            href="existencias-bajas.html"
+            href="existencias_bajas.html"
             ><span class="caja"
               ><img
                 class="icono"
-                src="img/iconos/triangle-exclamation.svg"
+                src="img/iconos/triangle_exclamation.svg"
                 alt="" /></span
             >Existencias bajas
             <span class="badge rounded-pill text-bg-danger ms-auto" id="insigniaBajas"></span></a
+          >
+          <a class="nav-link" href="usuarios.html"
+            ><span class="caja"
+              ><img class="icono" src="img/iconos/user.svg" alt="" /></span
+            >Usuarios</a
           >
           <div class="side-lab d-none d-lg-block">Cuenta</div>
           <a class="nav-link" href="catalogo.html"
@@ -70,7 +75,7 @@
             ><span class="caja"
               ><img
                 class="icono"
-                src="img/iconos/right-from-bracket.svg"
+                src="img/iconos/right_from_bracket.svg"
                 alt="" /></span
             >Cerrar sesión</a
           >
@@ -96,9 +101,10 @@
             <h1 class="h4 m-0">Existencias bajas</h1>
           </div>
           <div class="d-flex align-items-center gap-3">
-            <span class="small"
-              ><img class="icono" src="img/iconos/circle-user.svg" alt="" />
-              <span id="usuarioActual">Administrador</span></span
+            <span class="saludo-usuario"
+              ><span class="avatar"
+                ><img class="icono" src="img/iconos/user.svg" alt="" /></span
+              >Hola, <b id="usuarioActual">Administrador</b></span
             >
           </div>
         </header>
@@ -109,7 +115,7 @@
             <span class="ic"
               ><img
                 class="icono"
-                src="img/iconos/triangle-exclamation.svg"
+                src="img/iconos/triangle_exclamation.svg"
                 alt=""
             /></span>
             <div>
@@ -120,14 +126,14 @@
         </section>
 
         <!-- Lista de productos por agotarse -->
-        <!-- Las tarjetas las crea js/existencias-bajas.js con los datos de la base -->
+        <!-- Las tarjetas las crea js/existencias_bajas.js con los datos de la base -->
         <section class="row g-3 bajas-grid" id="listaBajas"></section>
 
         <a class="btn btn-out btn-sm mt-3" href="inventario.html"
           >Ver todo el inventario</a
         >
 
-        <!-- Ventana para reabastecer (la llena js/existencias-bajas.js) -->
+        <!-- Ventana para reabastecer (la llena js/existencias_bajas.js) -->
         <div
           class="modal fade"
           id="modalReabastecer"
@@ -176,7 +182,8 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/aviso.js"></script>
     <script src="js/formato.js"></script>
-    <script src="js/existencias-bajas.js"></script>
+    <script src="js/existencias_bajas.js"></script>
   </body>
 </html>

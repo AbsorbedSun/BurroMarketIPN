@@ -1,4 +1,7 @@
 // Validación del formulario «Registrar producto»
+// 1) «Registrar»: valida y muestra los datos en una ventana (todavía no se guardan)
+// 2) «Aceptar»: los guarda en la base (php/registrar_producto.php)
+// 3) «Modificar»: cierra la ventana y deja los datos en el formulario para corregirlos
 
 var formulario = document.getElementById("formRegistroProducto");
 var categoria = document.getElementById("categoria");
@@ -14,13 +17,17 @@ var contador = document.getElementById("contadorDescripcion");
 var modalRegistro = new bootstrap.Modal(
   document.getElementById("modalRegistro"),
 );
-var vistaImagen = document.getElementById("prevImagenVista");
+var pasoConfirmar = document.getElementById("pasoConfirmar");
+var pasoGuardado = document.getElementById("pasoGuardado");
+var botonAceptar = document.getElementById("btnAceptar");
 
 /* Expresiones regulares */
+var patronCategoria = /^(ROP|PAP|ELE|LAB|ACC)$/; // una de las 5 categorías
 var patronCodigo = /^(ROP|PAP|ELE|LAB|ACC)[0-9]{3}$/; // prefijo + 3 dígitos
 var patronNombre = /^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ ]+$/; // solo letras y espacios
 var patronPrecio = /^([0-9]+(\.[0-9]{1,2})?|\.[0-9]{1,2})$/; // hasta 2 decimales
 var patronEntero = /^[0-9]+$/; // solo dígitos
+var patronDescripcion = /^[\s\S]{10,200}$/; // de 10 a 200 caracteres
 var patronImagen = /\.(jpg|jpeg|png|webp)$/i; // extensiones permitidas
 
 var campos = [
@@ -61,7 +68,7 @@ formulario.addEventListener("submit", function (evento) {
   alerta.className = "alert alert-danger py-2 px-3 small mt-3 mb-0 d-none";
 
   // Categoría: debe elegirse una opción
-  if (categoria.value === "") {
+  if (patronCategoria.test(categoria.value) === false) {
     error(categoria, "Elige una categoría.");
   }
 
@@ -83,7 +90,7 @@ formulario.addEventListener("submit", function (evento) {
       "El prefijo del código debe coincidir con la categoría elegida.",
     );
   }
-  // Que el código no esté repetido lo revisa php/registrar-producto.php
+  // Que el código no esté repetido lo revisa php/registrar_producto.php
 
   // Nombre: de 3 a 60 caracteres, solo letras y espacios
   var nombreTexto = nombre.value.trim();
@@ -121,7 +128,7 @@ formulario.addEventListener("submit", function (evento) {
 
   // Descripción: de 10 a 200 caracteres
   var descripcionTexto = descripcion.value.trim();
-  if (descripcionTexto.length < 10 || descripcionTexto.length > 200) {
+  if (patronDescripcion.test(descripcionTexto) === false) {
     error(descripcion, "La descripción debe tener de 10 a 200 caracteres.");
   }
 
@@ -137,16 +144,42 @@ formulario.addEventListener("submit", function (evento) {
 
   // Si hay errores: se avisan, el formulario no se guarda y el cursor va al primero
   if (errores.length > 0) {
-    alert("Por favor corrige lo siguiente:\n\n- " + errores.join("\n- "));
-    primerCampoConError.focus();
+    mostrarAviso("Por favor corrige lo siguiente:\n- " + errores.join("\n- "), "error", function () {
+      primerCampoConError.focus();
+    });
     return;
   }
 
-  // Todo correcto en el navegador: se envía a PHP para guardarlo en la base
-  var botonGuardar = formulario.querySelector("button");
-  botonGuardar.disabled = true;
+  // Todo correcto: se muestran TODOS los datos para revisarlos (todavía no se guardan)
+  document.getElementById("confUsuario").textContent =
+    document.getElementById("usuarioActual").textContent;
+  document.getElementById("confCodigo").textContent = codigoTexto;
+  document.getElementById("confNombre").textContent = nombreTexto;
+  document.getElementById("confCategoria").textContent =
+    categoria.options[categoria.selectedIndex].text;
+  document.getElementById("confPrecio").textContent =
+    "$" + precioNumero.toFixed(2);
+  document.getElementById("confExistencias").textContent =
+    Number(existenciasTexto);
+  document.getElementById("confDescripcion").textContent = descripcionTexto;
+  document.getElementById("confImagen").textContent = archivo.name; // solo el nombre
 
-  fetch("php/registrar-producto.php", {
+  pasoConfirmar.classList.remove("d-none");
+  pasoGuardado.classList.add("d-none");
+  modalRegistro.show();
+});
+
+// «Modificar»: se cierra la ventana; los datos siguen escritos en el formulario
+document.getElementById("btnModificar").addEventListener("click", function () {
+  modalRegistro.hide();
+  codigo.focus();
+});
+
+// «Aceptar»: hasta ahora se guarda el producto en la base de datos
+botonAceptar.addEventListener("click", function () {
+  botonAceptar.disabled = true;
+
+  fetch("php/registrar_producto.php", {
     method: "POST",
     body: new FormData(formulario),
   })
@@ -154,42 +187,34 @@ formulario.addEventListener("submit", function (evento) {
       return respuesta.json();
     })
     .then(function (datos) {
-      botonGuardar.disabled = false;
+      botonAceptar.disabled = false;
 
       if (!datos.ok) {
-        // Error que detectó el servidor (por ejemplo, código repetido)
-        alert(datos.mensaje);
-        if (datos.mensaje.indexOf("código") !== -1) {
-          codigo.classList.add("is-invalid");
+        // Error de la base (por ejemplo, código repetido): se regresa al formulario
+        modalRegistro.hide();
+        codigo.classList.add("is-invalid");
+        mostrarAviso(datos.mensaje, "error", function () {
           codigo.focus();
-        }
+        });
         return;
       }
 
-      // Guardado: se muestran los datos en la ventana emergente
-      document.getElementById("prevCategoria").textContent =
-        categoria.options[categoria.selectedIndex].text;
-      document.getElementById("prevCodigo").textContent = datos.codigo;
-      document.getElementById("prevNombre").textContent = nombreTexto;
-      document.getElementById("prevPrecio").textContent =
-        "$" + precioNumero.toFixed(2);
-      document.getElementById("prevExistencias").textContent =
-        Number(existenciasTexto);
-      document.getElementById("prevDescripcion").textContent = descripcionTexto;
-      document.getElementById("prevImagen").textContent = datos.imagen;
-
-      // Imagen que quedó guardada en el servidor
-      vistaImagen.src = datos.imagen;
-      vistaImagen.alt = "Imagen de " + nombreTexto;
-
-      modalRegistro.show();
-
-      // Se limpia el formulario para registrar otro producto
+      // Guardado: mensaje de confirmación y formulario limpio para registrar otro
+      pasoConfirmar.classList.add("d-none");
+      pasoGuardado.classList.remove("d-none");
       formulario.reset();
-      contador.textContent = "0 / 200";
     })
     .catch(function () {
-      botonGuardar.disabled = false;
-      alert("No se pudo conectar con el servidor. Revisa que Apache y MySQL estén encendidos en XAMPP.");
+      botonAceptar.disabled = false;
+      mostrarAviso("No se pudo conectar con el servidor. Revisa que Apache y MySQL estén encendidos en XAMPP.");
     });
+});
+
+// «Limpiar»: además de borrar los campos quita las marcas rojas y el contador
+formulario.addEventListener("reset", function () {
+  for (var i = 0; i < campos.length; i++) {
+    campos[i].classList.remove("is-invalid");
+  }
+  alerta.classList.add("d-none");
+  contador.textContent = "0 / 200";
 });

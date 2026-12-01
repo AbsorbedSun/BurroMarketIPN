@@ -35,11 +35,11 @@
               ><img class="icono" src="img/iconos/house.svg" alt="" /></span
             >Dashboard</a
           >
-          <a class="nav-link" href="registro-producto.html"
+          <a class="nav-link" href="registro_producto.html"
             ><span class="caja"
               ><img
                 class="icono"
-                src="img/iconos/square-plus.svg"
+                src="img/iconos/square_plus.svg"
                 alt="" /></span
             >Registrar producto</a
           >
@@ -48,14 +48,19 @@
               ><img class="icono" src="img/iconos/table.svg" alt="" /></span
             >Inventario</a
           >
-          <a class="nav-link" href="existencias-bajas.html"
+          <a class="nav-link" href="existencias_bajas.html"
             ><span class="caja"
               ><img
                 class="icono"
-                src="img/iconos/triangle-exclamation.svg"
+                src="img/iconos/triangle_exclamation.svg"
                 alt="" /></span
             >Existencias bajas
             <span class="badge rounded-pill text-bg-danger ms-auto" id="insigniaBajas"></span></a
+          >
+          <a class="nav-link" href="usuarios.html"
+            ><span class="caja"
+              ><img class="icono" src="img/iconos/user.svg" alt="" /></span
+            >Usuarios</a
           >
           <div class="side-lab d-none d-lg-block">Cuenta</div>
           <a class="nav-link" href="catalogo.html"
@@ -67,7 +72,7 @@
             ><span class="caja"
               ><img
                 class="icono"
-                src="img/iconos/right-from-bracket.svg"
+                src="img/iconos/right_from_bracket.svg"
                 alt="" /></span
             >Cerrar sesión</a
           >
@@ -93,9 +98,10 @@
             <h1 class="h4 m-0">Dashboard</h1>
           </div>
           <div class="d-flex align-items-center gap-3">
-            <span class="small"
-              ><img class="icono" src="img/iconos/circle-user.svg" alt="" />
-              <span id="usuarioActual">Administrador</span></span
+            <span class="saludo-usuario"
+              ><span class="avatar"
+                ><img class="icono" src="img/iconos/user.svg" alt="" /></span
+              >Hola, <b id="usuarioActual">Administrador</b></span
             >
           </div>
         </header>
@@ -121,12 +127,12 @@
             >
           </div>
           <div class="col-md-4">
-            <a class="card stat s-rust" href="existencias-bajas.html"
+            <a class="card stat s-rust" href="existencias_bajas.html"
               ><div class="card-body">
                 <span class="ic"
                   ><img
                     class="icono"
-                    src="img/iconos/triangle-exclamation.svg"
+                    src="img/iconos/triangle_exclamation.svg"
                     alt="" /></span
                 ><b id="totalBajas">0</b>Existencias bajas
               </div></a
@@ -155,7 +161,7 @@
                 </table>
                 <a
                   class="btn btn-az rounded-2 px-4 mt-3"
-                  href="existencias-bajas.html"
+                  href="existencias_bajas.html"
                   >Ver todas (<span id="verTodasBajas">0</span>)</a
                 >
               </div>
@@ -167,7 +173,7 @@
             <section class="card lado acceso h-100">
               <div class="card-body align-items-stretch text-start">
                 <h2 class="h6 mb-4">Acceso rápido</h2>
-                <a class="btn btn-pr mb-2" href="registro-producto.html"
+                <a class="btn btn-pr mb-2" href="registro_producto.html"
                   ><img class="icono" src="img/iconos/plus.svg" alt="" />
                   Registrar producto</a
                 >
@@ -211,6 +217,8 @@
         </footer>
       </main>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/aviso.js"></script>
     <script src="js/formato.js"></script>
     <script src="js/panel.js"></script>
   </body>

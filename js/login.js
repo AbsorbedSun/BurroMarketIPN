@@ -5,27 +5,40 @@
 var formulario = document.querySelector("form");
 var campoCorreo = document.getElementById("correo");
 var campoClave = document.getElementById("clave");
-var botonEntrar = formulario.querySelector("button");
+var botonEntrar = formulario.querySelector("button[type=submit]");
 
 // Correo: usuario@dominio.ext (sin dobles arrobas ni dobles puntos)
 var patronCorreo =
   /^[a-zA-Z0-9._+\-]+@[a-zA-Z0-9\-]+(\.[a-zA-Z0-9\-]+)*\.[a-zA-Z]{2,}$/;
+// Contraseña: mínimo 6 caracteres, sin espacios
+var patronClave = /^\S{6,}$/;
+
+// Página de inicio de cada rol: 1 Administrador, 2 Encargado, 3 Cliente
+function paginaDelRol(idRol) {
+  if (idRol === 1) {
+    return "panel.html";
+  } else if (idRol === 2) {
+    return "existencias_bajas.html";
+  }
+  return "catalogo.html";
+}
 
 // Marca el campo en rojo, avisa y deja el cursor en él
 function marcarError(campo, mensaje) {
   campo.classList.add("is-invalid");
-  alert(mensaje);
-  campo.focus();
+  mostrarAviso(mensaje, "error", function () {
+    campo.focus();
+  });
 }
 
 // Si ya hay una sesión iniciada no se pide entrar otra vez: se va al panel
-fetch("php/estado-sesion.php", { cache: "no-store" })
+fetch("php/estado_sesion.php", { cache: "no-store" })
   .then(function (respuesta) {
     return respuesta.json();
   })
   .then(function (datos) {
     if (datos.sesion) {
-      window.location.replace("panel.html");
+      window.location.replace(paginaDelRol(datos.idRol));
     }
   })
   .catch(function () {});
@@ -47,10 +60,10 @@ formulario.addEventListener("submit", function (evento) {
       campoCorreo,
       "Escribe un correo electrónico válido (ejemplo: usuario@dominio.com).",
     );
-  } else if (clave.trim() === "") {
+  } else if (clave === "") {
     marcarError(campoClave, "Escribe tu contraseña.");
-  } else if (clave.length < 6) {
-    marcarError(campoClave, "La contraseña debe tener al menos 6 caracteres.");
+  } else if (patronClave.test(clave) === false) {
+    marcarError(campoClave, "La contraseña debe tener al menos 6 caracteres, sin espacios.");
   } else {
     // Datos válidos: se revisan en la base de datos
     botonEntrar.disabled = true;
@@ -61,24 +74,31 @@ formulario.addEventListener("submit", function (evento) {
       })
       .then(function (datos) {
         if (datos.ok) {
-          window.location.replace("panel.html");
+          window.location.replace(paginaDelRol(datos.idRol));
         } else {
           botonEntrar.disabled = false;
           campoCorreo.classList.add("is-invalid");
           campoClave.classList.add("is-invalid");
-          alert(datos.mensaje);
           campoClave.value = "";
-          campoClave.focus();
+          mostrarAviso(datos.mensaje, "error", function () {
+            campoClave.focus();
+          });
         }
       })
       .catch(function () {
         botonEntrar.disabled = false;
-        alert("No se pudo conectar con el servidor. Revisa que Apache esté encendido.");
+        mostrarAviso("No se pudo conectar con el servidor. Revisa que Apache esté encendido.");
       });
   }
 });
 
 // Aviso cuando una página de administración nos regresó aquí sin sesión
 if (new URLSearchParams(window.location.search).get("aviso") === "sesion") {
-  alert("Debes iniciar sesión para entrar a la zona de administración.");
+  mostrarAviso("Debes iniciar sesión para entrar a la zona de administración.", "info");
 }
+
+// Botón «Limpiar»: además de borrar los campos quita las marcas rojas
+formulario.addEventListener("reset", function () {
+  campoCorreo.classList.remove("is-invalid");
+  campoClave.classList.remove("is-invalid");
+});

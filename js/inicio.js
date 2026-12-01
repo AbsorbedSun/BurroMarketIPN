@@ -6,7 +6,7 @@ fetch("php/inicio.php")
   })
   .then(function (datos) {
     if (!datos.ok) {
-      alert(datos.mensaje);
+      mostrarAviso(datos.mensaje);
       return;
     }
 
@@ -50,5 +50,5 @@ fetch("php/inicio.php")
     }
   })
   .catch(function () {
-    alert("No se pudieron cargar los datos. Revisa que Apache y MySQL estén encendidos en XAMPP.");
+    mostrarAviso("No se pudieron cargar los datos. Revisa que Apache y MySQL estén encendidos en XAMPP.");
   });

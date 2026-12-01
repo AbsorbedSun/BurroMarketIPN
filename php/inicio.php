@@ -1,17 +1,17 @@
 <?php
-// Datos de la página de inicio: contadores y ofertas vigentes del carrusel
 require "conexion.php";
 
-// Contadores
+// Se cuentan los productos
 $sql = "SELECT COUNT(*) AS total FROM productos WHERE activo = 1";
 $fila = mysqli_fetch_assoc(mysqli_query($conexion, $sql));
 $totalProductos = (int) $fila["total"];
 
+// Se cuentan las categorías
 $sql = "SELECT COUNT(*) AS total FROM categorias";
 $fila = mysqli_fetch_assoc(mysqli_query($conexion, $sql));
 $totalCategorias = (int) $fila["total"];
 
-// Ofertas vigentes: activas y con la fecha de hoy dentro de su periodo
+// Se obtienen las ofertas vigentes
 $sql = "SELECT p.codigo, p.nombre, p.descripcion, p.precio, p.imagen, o.porcentaje
         FROM ofertas o
         INNER JOIN productos p ON p.codigo = o.codigo
@@ -22,9 +22,7 @@ $sql = "SELECT p.codigo, p.nombre, p.descripcion, p.precio, p.imagen, o.porcenta
         ORDER BY o.id_oferta";
 $resultado = mysqli_query($conexion, $sql);
 
-// Imagen del carrusel: si existe un banner en img/ofertas/ con el código del
-// producto (por ejemplo img/ofertas/LAB001.png) se usa ese; si no, la imagen
-// normal del producto.
+// Banner de img/ofertas si existe; si no, la imagen del producto
 function imagenOferta($codigo, $imagenProducto)
 {
     $extensiones = array("png", "jpg", "jpeg", "webp");

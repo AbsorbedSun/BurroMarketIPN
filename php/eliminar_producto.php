@@ -1,11 +1,11 @@
 <?php
-// Eliminar un producto: se marca como inactivo (activo = 0) para no perder su historial
 require "conexion.php";
 require "sesion.php";
-requiereSesion();
+requiereAdministrador();
 
 $codigo = $_POST["codigo"];
 
+// Se elimina el producto (baja lógica)
 $sql = "UPDATE productos SET activo = 0 WHERE codigo = ?";
 $consulta = mysqli_prepare($conexion, $sql);
 mysqli_stmt_bind_param($consulta, "s", $codigo);

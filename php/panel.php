@@ -1,10 +1,9 @@
 <?php
-// Datos del panel (dashboard): indicadores, existencias bajas y últimos registros
 require "conexion.php";
 require "sesion.php";
-requiereSesion();
+requiereAdministrador();
 
-// Indicadores
+// Se calculan los indicadores
 $sql = "SELECT COUNT(*) AS total,
                SUM(precio * existencias) AS valor,
                SUM(existencias <= " . $STOCK_MINIMO . ") AS bajas
@@ -15,7 +14,7 @@ $totalProductos = (int) $fila["total"];
 $valorInventario = (float) $fila["valor"];
 $totalBajas = (int) $fila["bajas"];
 
-// Productos con existencias bajas, de menor a mayor existencia
+// Se obtienen los productos con existencias bajas
 $sql = "SELECT codigo, nombre, existencias
         FROM productos
         WHERE activo = 1 AND existencias <= " . $STOCK_MINIMO . "
@@ -30,7 +29,7 @@ while ($fila = mysqli_fetch_assoc($resultado)) {
     );
 }
 
-// Últimos cinco productos registrados
+// Se obtienen los últimos 5 productos registrados
 $sql = "SELECT p.nombre, c.nombre AS categoria, p.precio, p.existencias
         FROM productos p
         INNER JOIN categorias c ON c.id_categoria = p.id_categoria
